@@ -28,7 +28,7 @@ health.get("/status", async (c) => {
   try {
     const t0 = Date.now();
     if (c.env?.DB && typeof c.env.DB.prepare === "function") {
-      const result = await c.env.DB.prepare("SELECT 1 AS one").first<{ one: number }>();
+      const result = (await c.env.DB.prepare("SELECT 1 AS one").first()) as { one: number } | null;
       dbOk = result?.one === 1;
     } else {
       const db = c.get("db");

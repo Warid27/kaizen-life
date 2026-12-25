@@ -1,4 +1,4 @@
-import { drizzle as drizzleD1 } from "drizzle-orm/d1";
+import { drizzle as drizzleD1, type DrizzleD1Database } from "drizzle-orm/d1";
 import { drizzle as drizzleSqlite } from "drizzle-orm/better-sqlite3";
 import Database from "better-sqlite3";
 import * as schema from "./schema";
@@ -432,7 +432,7 @@ CREATE INDEX IF NOT EXISTS idx_push_subscriptions_user_id ON push_subscriptions 
   return drizzleSqlite(sqlite, { schema });
 }
 
-export function createDb(env?: Bindings) {
+export function createDb(env?: Bindings): DrizzleD1Database<typeof schema> {
   if (env?.DB && typeof env.DB.prepare === "function") {
     try {
       return drizzleD1(env.DB, { schema });

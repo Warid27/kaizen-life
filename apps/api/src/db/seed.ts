@@ -20,7 +20,8 @@
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Konfigurasi (sesuaikan bila perlu)
@@ -759,7 +760,7 @@ if (mode === null) {
     "SQL dicetak tanpa eksekusi. Jalankan dengan --local (D1 lokal) atau --remote (D1 produksi).",
   );
 } else {
-  const apiRoot = resolve(import.meta.dir, "../..");
+  const apiRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
   const tmpDir = mkdtempSync(join(tmpdir(), "kaizenlife-seed-"));
   const sqlFile = join(tmpDir, "seed.sql");
   writeFileSync(sqlFile, sql);
