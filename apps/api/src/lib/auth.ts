@@ -19,7 +19,7 @@ function toHex(bytes: Uint8Array): string {
     .join("");
 }
 
-function fromHex(hex: string): Uint8Array {
+function fromHex(hex: string): Uint8Array<ArrayBuffer> {
   const out = new Uint8Array(hex.length / 2);
   for (let i = 0; i < out.length; i++) {
     out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
@@ -118,7 +118,7 @@ export interface SessionPayload {
   exp: number;
 }
 
-async function hmac(secret: string, data: Uint8Array): Promise<Uint8Array> {
+async function hmac(secret: string, data: Uint8Array<ArrayBuffer>): Promise<Uint8Array> {
   const key = await crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(secret),
